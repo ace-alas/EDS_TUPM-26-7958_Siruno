@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Animations | AIP-04{% endblock %}
+{% block content %}
+<section class="card"><p class="muted">AIP-04 · INTERACTIVE DATA VISUALIZATION</p><h1 class="page-title">Token Generation Animations</h1><p>Both animations are generated from the measured token-timing dataset. Use the playback controls in each visualization.</p></section>
+{% if result %}
+{% for file in result.animation_files %}<section class="card"><h2>{{ 'Animation 1: Token-Position Progression' if loop.index == 1 else 'Animation 2: Sequence Comparison' }}</h2><iframe title="{{ file }}" src="{{ url_for('protected_animation_output',filename=file) }}" style="width:100%;height:540px;border:1px solid #d8deea;border-radius:8px" loading="lazy"></iframe></section>{% endfor %}
+{% else %}<section class="card"><p>No measured data is available yet. Collect token timings and refresh the analysis to generate the animations.</p></section>{% endif %}
+{% endblock %}

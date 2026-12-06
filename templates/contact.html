@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Project Information | AIP-04{% endblock %}
+
+{% block content %}
+<section class="card">
+    <p class="muted">PROJECT INFORMATION</p>
+    <h1 class="page-title">AIP-04 Token Generation Decay</h1>
+
+    <p>
+        This web application was developed as an academic project
+        under Pillar 8, Concept 4: Token Generation Decay.
+    </p>
+
+    <h2>Project Scope</h2>
+    <p>
+        The application measures how generation speed changes across token
+        positions and compares short, medium, and long prompt workloads.
+    </p>
+
+    <h2>Technology Used</h2>
+    <ul>
+        <li>Python</li>
+        <li>Flask web framework</li>
+        <li>SQLite database</li>
+        <li>NumPy and Pandas</li>
+        <li>Matplotlib</li>
+    </ul>
+
+    <h2>Dataset Source</h2>
+    <p>
+        Locally collected token-generation timings using the GPT-2 model.
+    </p>
+    <p>
+        <a href="https://huggingface.co/openai-community/gpt2"
+           target="_blank" rel="noopener noreferrer">
+            View the GPT-2 model card
+        </a>
+    </p>
+</section>
+{% endblock %}

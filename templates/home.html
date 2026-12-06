@@ -1,0 +1,226 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | AIP-04 Token Generation Decay{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">ARTIFICIAL INTELLIGENCE PROJECT · AIP-04</span>
+
+        <h1>Understanding <span>Token Generation Decay</span></h1>
+
+        <p class="hero-description">
+            An experimental study of how language model generation speed
+            and inter-token latency change as autoregressive text generation
+            progresses.
+        </p>
+
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="primary-button">
+                    Explore Research Dashboard
+                </a>
+                <a href="{{ url_for('analysis') }}" class="secondary-button">
+                    View Analysis
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="primary-button">
+                    Sign In
+                </a>
+                <a href="{{ url_for('about') }}" class="secondary-button">
+                    Learn About the Project
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-label">AUTOREGRESSIVE GENERATION</div>
+        <div class="token-flow">
+            <span class="token token-active">The</span>
+            <span class="token">model</span>
+            <span class="token">generates</span>
+            <span class="token">one</span>
+            <span class="token">token</span>
+            <span class="token">at</span>
+            <span class="token">a</span>
+            <span class="token">time</span>
+        </div>
+
+        <div class="latency-visual">
+            <div class="latency-row">
+                <span>Early generation</span>
+                <div class="latency-track">
+                    <div class="latency-fill early"></div>
+                </div>
+            </div>
+            <div class="latency-row">
+                <span>Later generation</span>
+                <div class="latency-track">
+                    <div class="latency-fill late"></div>
+                </div>
+            </div>
+            <small>Conceptual illustration of changing inter-token latency</small>
+        </div>
+    </div>
+</section>
+
+<section class="research-intro">
+    <div>
+        <span class="section-label">THE RESEARCH QUESTION</span>
+        <h2>Does generation become slower as more tokens are produced?</h2>
+    </div>
+
+    <p>
+        Token Generation Decay examines whether the time between generated
+        tokens increases as a language model produces a longer sequence.
+        This project measures token-level timing behavior rather than
+        relying on theoretical assumptions alone.
+    </p>
+</section>
+
+<section class="experiment-section">
+    <div class="section-heading">
+        <span class="section-label">EXPERIMENT OVERVIEW</span>
+        <h2>Our experimental dataset</h2>
+        <p>
+            A controlled CPU-based experiment using GPT-2 to examine
+            generation timing across different prompt lengths.
+        </p>
+    </div>
+
+    <div class="metric-grid">
+        <div class="metric">
+            <small>Token observations</small>
+            <strong>4,608</strong>
+            <span>Measured token timings</span>
+        </div>
+
+        <div class="metric">
+            <small>Generation sequences</small>
+            <strong>36</strong>
+            <span>Repeated experimental runs</span>
+        </div>
+
+        <div class="metric">
+            <small>Prompts tested</small>
+            <strong>9</strong>
+            <span>Short, medium, and long</span>
+        </div>
+
+        <div class="metric">
+            <small>Tokens per sequence</small>
+            <strong>128</strong>
+            <span>Fixed generation length</span>
+        </div>
+    </div>
+</section>
+
+<section class="finding-section">
+    <div class="finding-content">
+        <span class="section-label">PRELIMINARY FINDING</span>
+        <h2>Generation latency increased toward later token positions.</h2>
+
+        <p>
+            Across the experiment, average inter-token latency increased
+            by approximately <strong>2.43 milliseconds</strong> between
+            early and late generation positions.
+        </p>
+
+        <p>
+            All nine prompts showed an early-to-late increase. The
+            prompt-level Wilcoxon signed-rank test produced
+            <strong>p = 0.003906</strong>. However, the separate
+            prompt-level slope test did not reach the conventional
+            0.05 significance threshold (p = 0.054688).
+        </p>
+
+        <p class="finding-caution">
+            These results provide preliminary evidence of a token
+            generation decay pattern under the tested conditions.
+            They do not establish that the same behavior occurs across
+            all models, hardware, or workloads.
+        </p>
+    </div>
+
+    <div class="finding-number">
+        <span>EARLY-TO-LATE CHANGE</span>
+        <strong>+2.43</strong>
+        <small>milliseconds average latency</small>
+    </div>
+</section>
+
+<section class="analysis-section">
+    <div class="section-heading">
+        <span class="section-label">RESEARCH COMPONENTS</span>
+        <h2>What this project investigates</h2>
+        <p>
+            The analysis focuses on measurable generation behavior
+            throughout the token sequence.
+        </p>
+    </div>
+
+    <div class="research-grid">
+        <article class="research-card">
+            <span class="research-index">01</span>
+            <h3>Inter-token Latency</h3>
+            <p>
+                Examines the time interval between consecutive generated
+                tokens and its distribution across sequences.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-index">02</span>
+            <h3>Token Generation Rate</h3>
+            <p>
+                Measures generation throughput and compares performance
+                across short, medium, and long prompts.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-index">03</span>
+            <h3>Position-based Analysis</h3>
+            <p>
+                Tracks how generation timing changes from the beginning
+                to the end of each generated sequence.
+            </p>
+        </article>
+
+        <article class="research-card">
+            <span class="research-index">04</span>
+            <h3>Statistical Evaluation</h3>
+            <p>
+                Uses paired comparisons and prompt-level tests to
+                evaluate whether observed timing differences are
+                consistent.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="closing-section">
+    <div>
+        <span class="section-label">EXPLORE THE EXPERIMENT</span>
+        <h2>Examine the data behind token generation behavior.</h2>
+        <p>
+            Explore the measured dataset, statistical results,
+            visualizations, and generation animations.
+        </p>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" class="primary-button">
+            Open Dashboard
+        </a>
+    {% else %}
+        <a href="{{ url_for('register') }}" class="primary-button">
+            Get Started
+        </a>
+    {% endif %}
+</section>
+
+{% endblock %}

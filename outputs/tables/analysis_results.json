@@ -1,0 +1,1165 @@
+{
+  "load": {
+    "source_file": "token_generation_timings_run2_clean.csv",
+    "source_rows": 4608,
+    "source_columns": 10,
+    "missing_values_before": 72,
+    "duplicate_rows_before": 0,
+    "dataset_provenance": "Locally measured token-generation timings; see README and collection metadata."
+  },
+  "filter": {
+    "column": "model_name",
+    "operator": "==",
+    "value": "openai-community/gpt2",
+    "status": "Applied to the collected dataset",
+    "rows_before": 4608,
+    "rows_after": 4608,
+    "rows_excluded": 0
+  },
+  "cleaning": {
+    "rows_before_cleaning": 4608,
+    "exact_duplicates_removed": 0,
+    "numeric_conversion_failures": 0,
+    "invalid_rows_flagged_and_excluded": 0,
+    "missing_values_after_cleaning": 72,
+    "rows_after_cleaning": 4608,
+    "valid_decode_intervals": 4572,
+    "rows_excluded_during_cleaning": 0,
+    "cleaning_note": "Duplicate sequence-position pairs and nonpositive/invalid timing values are excluded. Original CSV is preserved."
+  },
+  "statistics": {
+    "first_token_latency_ms": {
+      "count": 36,
+      "mean": 200.61865,
+      "median": 200.15005000000002,
+      "std_sample": 76.11447165802122,
+      "variance_sample": 5793.412795779715,
+      "skewness": 0.7076101700756605,
+      "minimum": 105.2065,
+      "maximum": 408.9859,
+      "range": 303.7794,
+      "iqr": 117.77844999999999,
+      "outlier_count_iqr": 0
+    },
+    "inter_token_latency_ms": {
+      "count": 4572,
+      "mean": 49.66666139545057,
+      "median": 46.10215,
+      "std_sample": 15.966765647580727,
+      "variance_sample": 254.937605244764,
+      "skewness": 13.081776261429413,
+      "minimum": 38.7067,
+      "maximum": 462.0343,
+      "range": 423.32759999999996,
+      "iqr": 9.814975000000004,
+      "outlier_count_iqr": 156
+    },
+    "token_rate": {
+      "count": 4572,
+      "mean": 20.857676138670165,
+      "median": 21.690962,
+      "std_sample": 3.02076658014845,
+      "variance_sample": 9.12503073174176,
+      "skewness": -1.34937145830672,
+      "minimum": 2.164341,
+      "maximum": 25.83532,
+      "range": 23.670979,
+      "iqr": 4.30442025,
+      "outlier_count_iqr": 54
+    }
+  },
+  "correlations": {
+    "method": "Spearman rank correlation",
+    "matrix": {
+      "token_position": {
+        "token_position": 1.0,
+        "inter_token_latency_ms": 0.1241,
+        "token_rate": -0.1241
+      },
+      "inter_token_latency_ms": {
+        "token_position": 0.1241,
+        "inter_token_latency_ms": 1.0,
+        "token_rate": -1.0
+      },
+      "token_rate": {
+        "token_position": -0.1241,
+        "inter_token_latency_ms": -1.0,
+        "token_rate": 1.0
+      }
+    }
+  },
+  "group_results": [
+    {
+      "name": "long",
+      "count": 1524,
+      "mean_latency_ms": 48.73880301837271,
+      "median_latency_ms": 45.7055,
+      "mean_token_rate": 21.01451732480315,
+      "sequence_count": 12
+    },
+    {
+      "name": "medium",
+      "count": 1524,
+      "mean_latency_ms": 49.35273622047244,
+      "median_latency_ms": 45.5595,
+      "mean_token_rate": 20.993538178477692,
+      "sequence_count": 12
+    },
+    {
+      "name": "short",
+      "count": 1524,
+      "mean_latency_ms": 50.90844494750657,
+      "median_latency_ms": 47.132450000000006,
+      "mean_token_rate": 20.564972912729658,
+      "sequence_count": 12
+    }
+  ],
+  "token_position_profile": [
+    {
+      "token_position": 2,
+      "mean_rate": 21.196818888888888,
+      "median_rate": 22.0152215,
+      "mean_latency": 48.14004722222222,
+      "count": 36
+    },
+    {
+      "token_position": 3,
+      "mean_rate": 21.44361163888889,
+      "median_rate": 21.771938,
+      "mean_latency": 47.34436111111111,
+      "count": 36
+    },
+    {
+      "token_position": 4,
+      "mean_rate": 21.890274916666666,
+      "median_rate": 22.5135225,
+      "mean_latency": 46.49278611111111,
+      "count": 36
+    },
+    {
+      "token_position": 5,
+      "mean_rate": 21.28101911111111,
+      "median_rate": 22.392348,
+      "mean_latency": 48.082169444444446,
+      "count": 36
+    },
+    {
+      "token_position": 6,
+      "mean_rate": 21.625832555555558,
+      "median_rate": 22.1204365,
+      "mean_latency": 47.146283333333336,
+      "count": 36
+    },
+    {
+      "token_position": 7,
+      "mean_rate": 20.839782,
+      "median_rate": 21.667591,
+      "mean_latency": 49.21514166666667,
+      "count": 36
+    },
+    {
+      "token_position": 8,
+      "mean_rate": 21.32788927777778,
+      "median_rate": 22.097752999999997,
+      "mean_latency": 47.88137222222222,
+      "count": 36
+    },
+    {
+      "token_position": 9,
+      "mean_rate": 21.581395555555556,
+      "median_rate": 22.008223,
+      "mean_latency": 47.04110277777778,
+      "count": 36
+    },
+    {
+      "token_position": 10,
+      "mean_rate": 22.03981197222222,
+      "median_rate": 22.601739000000002,
+      "mean_latency": 45.862008333333335,
+      "count": 36
+    },
+    {
+      "token_position": 11,
+      "mean_rate": 21.128036166666664,
+      "median_rate": 21.638311,
+      "mean_latency": 48.372302777777776,
+      "count": 36
+    },
+    {
+      "token_position": 12,
+      "mean_rate": 21.01251525,
+      "median_rate": 21.974896,
+      "mean_latency": 49.019672222222226,
+      "count": 36
+    },
+    {
+      "token_position": 13,
+      "mean_rate": 21.213553,
+      "median_rate": 22.133960000000002,
+      "mean_latency": 48.48158611111111,
+      "count": 36
+    },
+    {
+      "token_position": 14,
+      "mean_rate": 20.920939444444443,
+      "median_rate": 20.539181,
+      "mean_latency": 48.79376666666666,
+      "count": 36
+    },
+    {
+      "token_position": 15,
+      "mean_rate": 20.74427436111111,
+      "median_rate": 21.582226,
+      "mean_latency": 49.55629444444445,
+      "count": 36
+    },
+    {
+      "token_position": 16,
+      "mean_rate": 20.319856444444444,
+      "median_rate": 20.137555499999998,
+      "mean_latency": 50.56178333333333,
+      "count": 36
+    },
+    {
+      "token_position": 17,
+      "mean_rate": 19.908136,
+      "median_rate": 19.855385,
+      "mean_latency": 51.77334166666667,
+      "count": 36
+    },
+    {
+      "token_position": 18,
+      "mean_rate": 20.46490247222222,
+      "median_rate": 20.9711845,
+      "mean_latency": 51.247572222222225,
+      "count": 36
+    },
+    {
+      "token_position": 19,
+      "mean_rate": 20.74964463888889,
+      "median_rate": 21.410698500000002,
+      "mean_latency": 50.28264444444444,
+      "count": 36
+    },
+    {
+      "token_position": 20,
+      "mean_rate": 20.249518888888886,
+      "median_rate": 20.404335,
+      "mean_latency": 50.40103888888889,
+      "count": 36
+    },
+    {
+      "token_position": 21,
+      "mean_rate": 20.510880416666666,
+      "median_rate": 20.727994000000002,
+      "mean_latency": 49.686975,
+      "count": 36
+    },
+    {
+      "token_position": 22,
+      "mean_rate": 20.950697666666667,
+      "median_rate": 21.5133875,
+      "mean_latency": 48.78929166666667,
+      "count": 36
+    },
+    {
+      "token_position": 23,
+      "mean_rate": 21.31377775,
+      "median_rate": 22.266337,
+      "mean_latency": 47.81979444444445,
+      "count": 36
+    },
+    {
+      "token_position": 24,
+      "mean_rate": 21.37427097222222,
+      "median_rate": 22.310280499999998,
+      "mean_latency": 47.955463888888886,
+      "count": 36
+    },
+    {
+      "token_position": 25,
+      "mean_rate": 21.188836722222224,
+      "median_rate": 22.2629415,
+      "mean_latency": 48.55146944444445,
+      "count": 36
+    },
+    {
+      "token_position": 26,
+      "mean_rate": 20.37879716666667,
+      "median_rate": 21.8578765,
+      "mean_latency": 53.99968055555556,
+      "count": 36
+    },
+    {
+      "token_position": 27,
+      "mean_rate": 21.331169111111112,
+      "median_rate": 22.7176285,
+      "mean_latency": 48.002855555555556,
+      "count": 36
+    },
+    {
+      "token_position": 28,
+      "mean_rate": 20.32270061111111,
+      "median_rate": 20.6748025,
+      "mean_latency": 54.52790833333333,
+      "count": 36
+    },
+    {
+      "token_position": 29,
+      "mean_rate": 21.494305277777777,
+      "median_rate": 22.2367265,
+      "mean_latency": 47.36626944444444,
+      "count": 36
+    },
+    {
+      "token_position": 30,
+      "mean_rate": 22.136862333333333,
+      "median_rate": 22.970351,
+      "mean_latency": 45.80039444444444,
+      "count": 36
+    },
+    {
+      "token_position": 31,
+      "mean_rate": 21.57975938888889,
+      "median_rate": 22.3163445,
+      "mean_latency": 47.02169722222222,
+      "count": 36
+    },
+    {
+      "token_position": 32,
+      "mean_rate": 21.753772694444443,
+      "median_rate": 22.805334000000002,
+      "mean_latency": 46.56003888888889,
+      "count": 36
+    },
+    {
+      "token_position": 33,
+      "mean_rate": 21.536397416666667,
+      "median_rate": 22.5175305,
+      "mean_latency": 47.252674999999996,
+      "count": 36
+    },
+    {
+      "token_position": 34,
+      "mean_rate": 21.301307861111113,
+      "median_rate": 22.6972865,
+      "mean_latency": 48.4143,
+      "count": 36
+    },
+    {
+      "token_position": 35,
+      "mean_rate": 21.273272805555553,
+      "median_rate": 22.323138,
+      "mean_latency": 48.095225,
+      "count": 36
+    },
+    {
+      "token_position": 36,
+      "mean_rate": 21.160040694444447,
+      "median_rate": 21.584227,
+      "mean_latency": 48.00333055555555,
+      "count": 36
+    },
+    {
+      "token_position": 37,
+      "mean_rate": 21.057449972222223,
+      "median_rate": 21.8618275,
+      "mean_latency": 49.47917222222222,
+      "count": 36
+    },
+    {
+      "token_position": 38,
+      "mean_rate": 20.256411805555555,
+      "median_rate": 21.452536000000002,
+      "mean_latency": 55.46373055555555,
+      "count": 36
+    },
+    {
+      "token_position": 39,
+      "mean_rate": 21.056494611111113,
+      "median_rate": 21.6967295,
+      "mean_latency": 48.47543888888889,
+      "count": 36
+    },
+    {
+      "token_position": 40,
+      "mean_rate": 20.193885527777777,
+      "median_rate": 21.301444,
+      "mean_latency": 56.18775,
+      "count": 36
+    },
+    {
+      "token_position": 41,
+      "mean_rate": 20.431756583333332,
+      "median_rate": 21.118958,
+      "mean_latency": 59.72771388888889,
+      "count": 36
+    },
+    {
+      "token_position": 42,
+      "mean_rate": 20.278893694444445,
+      "median_rate": 21.124218499999998,
+      "mean_latency": 51.90376111111111,
+      "count": 36
+    },
+    {
+      "token_position": 43,
+      "mean_rate": 20.885993166666665,
+      "median_rate": 21.180197,
+      "mean_latency": 48.705086111111115,
+      "count": 36
+    },
+    {
+      "token_position": 44,
+      "mean_rate": 21.267504055555555,
+      "median_rate": 20.885848000000003,
+      "mean_latency": 47.67034722222222,
+      "count": 36
+    },
+    {
+      "token_position": 45,
+      "mean_rate": 21.16887175,
+      "median_rate": 21.669902999999998,
+      "mean_latency": 48.00920555555555,
+      "count": 36
+    },
+    {
+      "token_position": 46,
+      "mean_rate": 22.035225194444443,
+      "median_rate": 22.741142,
+      "mean_latency": 45.89548055555556,
+      "count": 36
+    },
+    {
+      "token_position": 47,
+      "mean_rate": 21.294287472222223,
+      "median_rate": 22.2849645,
+      "mean_latency": 47.80948055555555,
+      "count": 36
+    },
+    {
+      "token_position": 48,
+      "mean_rate": 21.569963305555557,
+      "median_rate": 22.5708795,
+      "mean_latency": 47.00954722222222,
+      "count": 36
+    },
+    {
+      "token_position": 49,
+      "mean_rate": 20.968876416666667,
+      "median_rate": 22.24734,
+      "mean_latency": 55.405591666666666,
+      "count": 36
+    },
+    {
+      "token_position": 50,
+      "mean_rate": 20.49487388888889,
+      "median_rate": 21.103308,
+      "mean_latency": 50.498852777777785,
+      "count": 36
+    },
+    {
+      "token_position": 51,
+      "mean_rate": 20.71179947222222,
+      "median_rate": 21.720951499999998,
+      "mean_latency": 52.672938888888886,
+      "count": 36
+    },
+    {
+      "token_position": 52,
+      "mean_rate": 21.383654361111113,
+      "median_rate": 22.5172515,
+      "mean_latency": 47.80170833333333,
+      "count": 36
+    },
+    {
+      "token_position": 53,
+      "mean_rate": 22.148546333333332,
+      "median_rate": 22.927813,
+      "mean_latency": 45.86493333333333,
+      "count": 36
+    },
+    {
+      "token_position": 54,
+      "mean_rate": 21.756530472222224,
+      "median_rate": 22.906042,
+      "mean_latency": 46.80294722222222,
+      "count": 36
+    },
+    {
+      "token_position": 55,
+      "mean_rate": 22.02403361111111,
+      "median_rate": 22.6820345,
+      "mean_latency": 46.07921388888889,
+      "count": 36
+    },
+    {
+      "token_position": 56,
+      "mean_rate": 21.398046444444443,
+      "median_rate": 22.154726,
+      "mean_latency": 47.678599999999996,
+      "count": 36
+    },
+    {
+      "token_position": 57,
+      "mean_rate": 21.640657166666667,
+      "median_rate": 22.20374,
+      "mean_latency": 46.819472222222224,
+      "count": 36
+    },
+    {
+      "token_position": 58,
+      "mean_rate": 21.052993333333333,
+      "median_rate": 22.3695105,
+      "mean_latency": 51.43748055555555,
+      "count": 36
+    },
+    {
+      "token_position": 59,
+      "mean_rate": 21.076234583333335,
+      "median_rate": 22.494675,
+      "mean_latency": 48.77086944444444,
+      "count": 36
+    },
+    {
+      "token_position": 60,
+      "mean_rate": 21.593809305555553,
+      "median_rate": 22.625021,
+      "mean_latency": 47.20986666666667,
+      "count": 36
+    },
+    {
+      "token_position": 61,
+      "mean_rate": 21.354613333333333,
+      "median_rate": 22.796677000000003,
+      "mean_latency": 56.82403611111111,
+      "count": 36
+    },
+    {
+      "token_position": 62,
+      "mean_rate": 20.972768194444445,
+      "median_rate": 22.606129000000003,
+      "mean_latency": 50.44548888888889,
+      "count": 36
+    },
+    {
+      "token_position": 63,
+      "mean_rate": 20.71000961111111,
+      "median_rate": 22.065707,
+      "mean_latency": 49.56743611111111,
+      "count": 36
+    },
+    {
+      "token_position": 64,
+      "mean_rate": 20.388144472222223,
+      "median_rate": 20.5434495,
+      "mean_latency": 50.20097222222223,
+      "count": 36
+    },
+    {
+      "token_position": 65,
+      "mean_rate": 20.545723499999998,
+      "median_rate": 21.29626,
+      "mean_latency": 49.83569166666667,
+      "count": 36
+    },
+    {
+      "token_position": 66,
+      "mean_rate": 20.797456888888888,
+      "median_rate": 21.511454,
+      "mean_latency": 49.136652777777776,
+      "count": 36
+    },
+    {
+      "token_position": 67,
+      "mean_rate": 20.96337972222222,
+      "median_rate": 21.6188195,
+      "mean_latency": 48.555077777777775,
+      "count": 36
+    },
+    {
+      "token_position": 68,
+      "mean_rate": 21.55238688888889,
+      "median_rate": 22.6379635,
+      "mean_latency": 47.13420833333333,
+      "count": 36
+    },
+    {
+      "token_position": 69,
+      "mean_rate": 20.954864027777777,
+      "median_rate": 22.137026,
+      "mean_latency": 48.981719444444444,
+      "count": 36
+    },
+    {
+      "token_position": 70,
+      "mean_rate": 21.147599305555556,
+      "median_rate": 22.462987499999997,
+      "mean_latency": 48.543258333333334,
+      "count": 36
+    },
+    {
+      "token_position": 71,
+      "mean_rate": 20.64323663888889,
+      "median_rate": 21.4234375,
+      "mean_latency": 49.40761666666666,
+      "count": 36
+    },
+    {
+      "token_position": 72,
+      "mean_rate": 21.09128836111111,
+      "median_rate": 21.3319075,
+      "mean_latency": 47.99984722222222,
+      "count": 36
+    },
+    {
+      "token_position": 73,
+      "mean_rate": 21.33066388888889,
+      "median_rate": 22.2741385,
+      "mean_latency": 47.5992,
+      "count": 36
+    },
+    {
+      "token_position": 74,
+      "mean_rate": 21.207002777777777,
+      "median_rate": 21.731050500000002,
+      "mean_latency": 47.903622222222225,
+      "count": 36
+    },
+    {
+      "token_position": 75,
+      "mean_rate": 21.100694166666667,
+      "median_rate": 20.9707065,
+      "mean_latency": 47.929202777777775,
+      "count": 36
+    },
+    {
+      "token_position": 76,
+      "mean_rate": 21.33172475,
+      "median_rate": 22.252823,
+      "mean_latency": 47.46925833333333,
+      "count": 36
+    },
+    {
+      "token_position": 77,
+      "mean_rate": 20.975187305555558,
+      "median_rate": 21.2327045,
+      "mean_latency": 48.49125,
+      "count": 36
+    },
+    {
+      "token_position": 78,
+      "mean_rate": 20.95565988888889,
+      "median_rate": 22.236190999999998,
+      "mean_latency": 48.85393055555556,
+      "count": 36
+    },
+    {
+      "token_position": 79,
+      "mean_rate": 21.263396083333333,
+      "median_rate": 21.830717999999997,
+      "mean_latency": 47.82335,
+      "count": 36
+    },
+    {
+      "token_position": 80,
+      "mean_rate": 21.688536777777777,
+      "median_rate": 22.359924,
+      "mean_latency": 46.677625000000006,
+      "count": 36
+    },
+    {
+      "token_position": 81,
+      "mean_rate": 20.87871283333333,
+      "median_rate": 21.4392695,
+      "mean_latency": 48.88701944444445,
+      "count": 36
+    },
+    {
+      "token_position": 82,
+      "mean_rate": 20.01266486111111,
+      "median_rate": 20.661379,
+      "mean_latency": 51.699075,
+      "count": 36
+    },
+    {
+      "token_position": 83,
+      "mean_rate": 20.56965197222222,
+      "median_rate": 21.8103485,
+      "mean_latency": 49.910275,
+      "count": 36
+    },
+    {
+      "token_position": 84,
+      "mean_rate": 20.48473183333333,
+      "median_rate": 20.887963499999998,
+      "mean_latency": 49.982258333333334,
+      "count": 36
+    },
+    {
+      "token_position": 85,
+      "mean_rate": 20.71363022222222,
+      "median_rate": 22.0213025,
+      "mean_latency": 49.554030555555556,
+      "count": 36
+    },
+    {
+      "token_position": 86,
+      "mean_rate": 21.116122861111112,
+      "median_rate": 22.365786,
+      "mean_latency": 48.518258333333335,
+      "count": 36
+    },
+    {
+      "token_position": 87,
+      "mean_rate": 20.22922697222222,
+      "median_rate": 20.133091999999998,
+      "mean_latency": 51.190558333333335,
+      "count": 36
+    },
+    {
+      "token_position": 88,
+      "mean_rate": 20.174725555555554,
+      "median_rate": 21.809538500000002,
+      "mean_latency": 52.41343055555555,
+      "count": 36
+    },
+    {
+      "token_position": 89,
+      "mean_rate": 20.16220202777778,
+      "median_rate": 21.337753,
+      "mean_latency": 51.025977777777776,
+      "count": 36
+    },
+    {
+      "token_position": 90,
+      "mean_rate": 20.19918161111111,
+      "median_rate": 20.516876500000002,
+      "mean_latency": 51.52960277777778,
+      "count": 36
+    },
+    {
+      "token_position": 91,
+      "mean_rate": 20.701300333333332,
+      "median_rate": 21.431559,
+      "mean_latency": 49.317080555555556,
+      "count": 36
+    },
+    {
+      "token_position": 92,
+      "mean_rate": 20.566842333333334,
+      "median_rate": 21.2808115,
+      "mean_latency": 49.87374166666667,
+      "count": 36
+    },
+    {
+      "token_position": 93,
+      "mean_rate": 21.21310572222222,
+      "median_rate": 22.029335500000002,
+      "mean_latency": 47.85610833333333,
+      "count": 36
+    },
+    {
+      "token_position": 94,
+      "mean_rate": 21.020854083333333,
+      "median_rate": 21.6620405,
+      "mean_latency": 48.35758611111111,
+      "count": 36
+    },
+    {
+      "token_position": 95,
+      "mean_rate": 21.302606555555556,
+      "median_rate": 21.972576500000002,
+      "mean_latency": 47.815933333333334,
+      "count": 36
+    },
+    {
+      "token_position": 96,
+      "mean_rate": 21.169966305555555,
+      "median_rate": 21.9951745,
+      "mean_latency": 48.260175,
+      "count": 36
+    },
+    {
+      "token_position": 97,
+      "mean_rate": 21.318839722222222,
+      "median_rate": 22.6516615,
+      "mean_latency": 48.060649999999995,
+      "count": 36
+    },
+    {
+      "token_position": 98,
+      "mean_rate": 20.794824444444444,
+      "median_rate": 21.773384999999998,
+      "mean_latency": 48.975011111111115,
+      "count": 36
+    },
+    {
+      "token_position": 99,
+      "mean_rate": 20.14193225,
+      "median_rate": 20.549901,
+      "mean_latency": 50.75835555555555,
+      "count": 36
+    },
+    {
+      "token_position": 100,
+      "mean_rate": 19.615682833333334,
+      "median_rate": 20.0747755,
+      "mean_latency": 54.46080277777778,
+      "count": 36
+    },
+    {
+      "token_position": 101,
+      "mean_rate": 20.1551395,
+      "median_rate": 21.1379935,
+      "mean_latency": 50.992125,
+      "count": 36
+    },
+    {
+      "token_position": 102,
+      "mean_rate": 20.699268083333333,
+      "median_rate": 21.749433500000002,
+      "mean_latency": 49.424711111111115,
+      "count": 36
+    },
+    {
+      "token_position": 103,
+      "mean_rate": 20.938434583333333,
+      "median_rate": 22.125747500000003,
+      "mean_latency": 48.65887222222222,
+      "count": 36
+    },
+    {
+      "token_position": 104,
+      "mean_rate": 20.89400927777778,
+      "median_rate": 22.0948895,
+      "mean_latency": 48.80564722222223,
+      "count": 36
+    },
+    {
+      "token_position": 105,
+      "mean_rate": 20.96411086111111,
+      "median_rate": 21.4948245,
+      "mean_latency": 48.48794166666667,
+      "count": 36
+    },
+    {
+      "token_position": 106,
+      "mean_rate": 20.254933638888886,
+      "median_rate": 20.689736500000002,
+      "mean_latency": 51.159533333333336,
+      "count": 36
+    },
+    {
+      "token_position": 107,
+      "mean_rate": 19.929631555555556,
+      "median_rate": 20.830207,
+      "mean_latency": 51.463077777777784,
+      "count": 36
+    },
+    {
+      "token_position": 108,
+      "mean_rate": 20.13475191666667,
+      "median_rate": 20.132630499999998,
+      "mean_latency": 50.46607777777778,
+      "count": 36
+    },
+    {
+      "token_position": 109,
+      "mean_rate": 20.343213916666667,
+      "median_rate": 21.2958355,
+      "mean_latency": 50.76810277777778,
+      "count": 36
+    },
+    {
+      "token_position": 110,
+      "mean_rate": 19.677299027777778,
+      "median_rate": 20.838327,
+      "mean_latency": 57.75815833333334,
+      "count": 36
+    },
+    {
+      "token_position": 111,
+      "mean_rate": 19.35723325,
+      "median_rate": 19.85179,
+      "mean_latency": 57.481008333333335,
+      "count": 36
+    },
+    {
+      "token_position": 112,
+      "mean_rate": 19.957253444444447,
+      "median_rate": 20.180263500000002,
+      "mean_latency": 51.40390277777778,
+      "count": 36
+    },
+    {
+      "token_position": 113,
+      "mean_rate": 19.153896416666665,
+      "median_rate": 19.586235000000002,
+      "mean_latency": 57.62092777777778,
+      "count": 36
+    },
+    {
+      "token_position": 114,
+      "mean_rate": 20.65134925,
+      "median_rate": 21.2062305,
+      "mean_latency": 49.48191111111111,
+      "count": 36
+    },
+    {
+      "token_position": 115,
+      "mean_rate": 19.841582222222222,
+      "median_rate": 20.593191,
+      "mean_latency": 51.81950833333334,
+      "count": 36
+    },
+    {
+      "token_position": 116,
+      "mean_rate": 20.50239186111111,
+      "median_rate": 21.452905,
+      "mean_latency": 49.684525,
+      "count": 36
+    },
+    {
+      "token_position": 117,
+      "mean_rate": 20.92312641666667,
+      "median_rate": 21.5422095,
+      "mean_latency": 48.413174999999995,
+      "count": 36
+    },
+    {
+      "token_position": 118,
+      "mean_rate": 21.225105888888887,
+      "median_rate": 21.959114999999997,
+      "mean_latency": 48.03214444444445,
+      "count": 36
+    },
+    {
+      "token_position": 119,
+      "mean_rate": 20.671208777777778,
+      "median_rate": 21.312341,
+      "mean_latency": 49.14318333333333,
+      "count": 36
+    },
+    {
+      "token_position": 120,
+      "mean_rate": 20.46594630555556,
+      "median_rate": 20.566215,
+      "mean_latency": 49.68878611111111,
+      "count": 36
+    },
+    {
+      "token_position": 121,
+      "mean_rate": 20.123792555555557,
+      "median_rate": 20.238887,
+      "mean_latency": 50.39653888888889,
+      "count": 36
+    },
+    {
+      "token_position": 122,
+      "mean_rate": 20.121304666666667,
+      "median_rate": 21.078878500000002,
+      "mean_latency": 50.68718055555556,
+      "count": 36
+    },
+    {
+      "token_position": 123,
+      "mean_rate": 19.819616277777776,
+      "median_rate": 20.4447735,
+      "mean_latency": 51.86968055555556,
+      "count": 36
+    },
+    {
+      "token_position": 124,
+      "mean_rate": 19.660926055555553,
+      "median_rate": 19.081203000000002,
+      "mean_latency": 52.410069444444446,
+      "count": 36
+    },
+    {
+      "token_position": 125,
+      "mean_rate": 20.425591805555555,
+      "median_rate": 20.491132999999998,
+      "mean_latency": 50.059083333333334,
+      "count": 36
+    },
+    {
+      "token_position": 126,
+      "mean_rate": 20.572990527777776,
+      "median_rate": 21.104793,
+      "mean_latency": 50.47609722222222,
+      "count": 36
+    },
+    {
+      "token_position": 127,
+      "mean_rate": 20.10532922222222,
+      "median_rate": 21.4865605,
+      "mean_latency": 56.98930555555556,
+      "count": 36
+    },
+    {
+      "token_position": 128,
+      "mean_rate": 20.702836388888887,
+      "median_rate": 21.90671,
+      "mean_latency": 49.27751388888888,
+      "count": 36
+    }
+  ],
+  "sequence_count": 36,
+  "token_count": 4608,
+  "graph_files": [
+    "01_inter_token_latency_distribution.png",
+    "02_token_rate_by_workload.png",
+    "03_token_rate_position_profile.png"
+  ],
+  "animation_files": [
+    "01_token_position_progression.html",
+    "02_sequence_comparison.html"
+  ],
+  "preview": [
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 1,
+      "timestamp_ms": 252.6632,
+      "first_token_latency_ms": 252.6632,
+      "inter_token_latency_ms": null,
+      "token_rate": null,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 198
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 2,
+      "timestamp_ms": 329.2683,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 76.6051,
+      "token_rate": 13.053961,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 198
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 3,
+      "timestamp_ms": 379.6644,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 50.3961,
+      "token_rate": 19.842805,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 464
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 4,
+      "timestamp_ms": 429.1887,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 49.5243,
+      "token_rate": 20.192108,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 3644
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 5,
+      "timestamp_ms": 485.994,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 56.8053,
+      "token_rate": 17.603991,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 318
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 6,
+      "timestamp_ms": 556.9864,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 70.9924,
+      "token_rate": 14.086015,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 257
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 7,
+      "timestamp_ms": 646.938,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 89.9516,
+      "token_rate": 11.11709,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 3644
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 8,
+      "timestamp_ms": 719.5444,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 72.6064,
+      "token_rate": 13.772891,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 326
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 9,
+      "timestamp_ms": 768.2103,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 48.6659,
+      "token_rate": 20.548269,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 318
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 10,
+      "timestamp_ms": 817.5546,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 49.3443,
+      "token_rate": 20.265765,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 3562
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 11,
+      "timestamp_ms": 866.1191,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 48.5645,
+      "token_rate": 20.591173,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 284
+    },
+    {
+      "sequence_id": "S01_R01_4330c4d9",
+      "token_position": 12,
+      "timestamp_ms": 915.7198,
+      "first_token_latency_ms": null,
+      "inter_token_latency_ms": 49.6007,
+      "token_rate": 20.161006,
+      "workload_group": "short",
+      "model_name": "openai-community/gpt2",
+      "input_token_count": 7,
+      "generated_token_id": 466
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Research Dashboard | AIP-04{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="muted">AIP-04 · PILLAR 8, CONCEPT 4</p>
+  <h1 class="page-title">Token Generation Decay Dashboard</h1>
+  <p>Welcome, {{ current_user.display_name or current_user.email }}. This research examines how measured token-generation speed changes across token positions, sequences, and workload groups.</p>
+  <p><strong>Dataset:</strong> locally measured per-token generation timings. <strong>Model subset:</strong> {{ result.filter.value if result else 'Awaiting collected measurements' }}.</p>
+  <form method="POST" action="{{ url_for('refresh_analysis') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="primary-button" type="submit">Run / Refresh Analysis</button></form>
+</section>
+{% if result %}
+<section class="card"><h2>Dataset Overview</h2><div class="metric-grid">
+  <div class="metric"><small>Token observations</small><strong>{{ result.token_count }}</strong></div>
+  <div class="metric"><small>Sequences</small><strong>{{ result.sequence_count }}</strong></div>
+  <div class="metric"><small>Valid decode intervals</small><strong>{{ result.cleaning.valid_decode_intervals }}</strong></div>
+  <div class="metric"><small>Workload groups</small><strong>{{ result.group_results|length }}</strong></div>
+</div><p>First-token latency (TTFT) is kept separate. Decode-rate statistics use subsequent inter-token intervals.</p>
+<a href="{{ url_for('dataset') }}">Explore measured data and cleaning summary →</a></section>
+<section class="card"><h2>Static Visualizations</h2><div class="image-grid">{% for file in result.graph_files %}<figure><img src="{{ url_for('protected_static_output',filename=file) }}" alt="{{ file }}"><figcaption>{{ file.replace('_',' ').replace('.png','') }}</figcaption></figure>{% endfor %}</div></section>
+<section class="card"><h2>Workload Group Comparison</h2><div class="table-scroll"><table><thead><tr><th>Group</th><th>Token observations</th><th>Sequences</th><th>Mean ITL (ms)</th><th>Mean token rate (tokens/s)</th></tr></thead><tbody>{% for g in result.group_results %}<tr><td>{{ g.name }}</td><td>{{ g.count }}</td><td>{{ g.sequence_count }}</td><td>{{ '%.3f'|format(g.mean_latency_ms) }}</td><td>{{ '%.3f'|format(g.mean_token_rate) }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="card"><h2>Explore More</h2><a class="primary-button" href="{{ url_for('analysis') }}">Detailed Analysis</a> <a href="{{ url_for('animations') }}">Play data animations</a></section>
+{% else %}
+<section class="card"><h2>No measured dataset yet</h2><p>The dashboard is ready, but it will not display invented results. First collect actual per-token measurements using the included benchmark script.</p><ol><li>Install the optional benchmark packages listed in <code>requirements-benchmark.txt</code>.</li><li>Run <code>python collect_token_timings.py</code> from the project folder.</li><li>Return here and select <strong>Run / Refresh Analysis</strong>.</li></ol><p>The collector records short, medium, and long prompt workloads. The first token is recorded as TTFT; subsequent tokens provide inter-token latency and generation rate.</p></section>
+{% endif %}
+{% endblock %}

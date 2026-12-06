@@ -1,0 +1,5 @@
+# Optional dependencies used only to collect new local per-token measurements.
+# Install these in addition to requirements.txt.
+torch>=2.6
+transformers>=4.48
+safetensors>=0.5
